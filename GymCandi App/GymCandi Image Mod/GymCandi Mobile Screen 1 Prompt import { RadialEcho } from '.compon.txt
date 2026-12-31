@@ -1,0 +1,55 @@
+Install the existing ReactDrops component "Radial Echo" (ID: "radial-echo") with:
+
+npx shadcn@latest add https://reactdrops.dev/r/radial-echo.json
+
+Use the installed files as the source of truth. Preserve the expanding radial echoes, five-color gradient, radial softness, stable grain, responsive sizing, reduced-motion support, visibility pausing, and static fallback. Integrate the downloaded component with this configuration:
+
+import { RadialEcho } from './components/radial-echo';
+
+export function Example() {
+  return (
+    <RadialEcho
+      compositionPreset="lowerFan"
+      motionPreset="sweep"
+      darkColor={"#F7F1E8"}
+      blueColor={"#A77B35"}
+      pinkColor={"#B9A28E"}
+      redColor={"#eab308"}
+      wineColor={"#211B18"}
+      blueStop={0.18}
+      pinkStop={0.28}
+      redStop={0.53}
+      wineStop={0.73}
+      flow={1}
+      motionSmoothness={1}
+      colorPhase={0.23101155}
+      phase={0}
+      speed={0.035}
+      ringScale={1.21}
+      ringRotation={-43}
+      radius={0.73}
+      zoom={0.1}
+      centerX={1.13}
+      centerY={1.58}
+      repeatX={-0.045}
+      repeatY={0}
+      gradientX={0.84}
+      gradientY={-0.12}
+      gradientRadius={1.85}
+      gradientCurve={1}
+      colorBalance={0}
+      blur={0.02}
+      blurCenterX={0.5}
+      blurCenterY={0.45}
+      grain={0.035}
+      grainSize={1.5}
+      seed={1}
+      paused={false}
+      maxFps={120}
+      resolutionScale={0.8}
+      maxDpr={1.6}
+      maxPixels={1080000}
+      blurSamples={25}
+    />
+  );
+}

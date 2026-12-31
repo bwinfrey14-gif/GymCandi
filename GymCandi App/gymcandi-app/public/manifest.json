@@ -1,0 +1,25 @@
+{
+  "name": "GymCandi App",
+  "short_name": "GymCandi",
+  "description": "Luxury activewear designed around curves. Mobile prototype for Home, Product Details & Fit Guide, and GymCandi Privé.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F7F1E8",
+  "theme_color": "#211B18",
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

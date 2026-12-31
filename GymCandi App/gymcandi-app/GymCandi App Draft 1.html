@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>GymCandi — Mobile App Prototype</title>
+  <meta name="description" content="Luxury activewear designed around curves. Interactive mobile app prototype for GymCandi." />
+  <meta name="theme-color" content="#211B18" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="GymCandi" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script defer src="./radial-echo.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Desktop review bar (hidden on real phones / compact widths) -->
+  <aside class="desktop-stage-bar" aria-label="Prototype review controls">
+    <div class="stage-brand">
+      <img src="./assets/monogram-gc-gold-trim.png" alt="GC" class="stage-monogram" />
+      <div class="stage-meta">
+        <span class="stage-title">GymCandi App Prototype</span>
+        <span class="stage-sub">Mood Board Brief · Working Demo</span>
+      </div>
+    </div>
+    <div class="stage-controls">
+      <button type="button" class="stage-btn" id="btn-replay-intro">Welcome Motion</button>
+      <button type="button" class="stage-btn" id="btn-open-brief-desktop">Brief &amp; Checklist</button>
+      <button type="button" class="stage-btn" id="btn-toggle-frame" aria-pressed="true">Phone Frame</button>
+    </div>
+  </aside>
+
+  <!-- Centered presentation stage on desktop; edge-to-edge on mobile -->
+  <div class="viewport-stage" id="viewport-stage" data-frame="phone">
+    <div class="phone-shell" id="phone-shell">
+      <div class="phone-notch" aria-hidden="true"></div>
+
+      <!-- Optional Ambient Welcome Overlay (RadialEcho tribute from user's recording) -->
+      <section class="welcome-overlay" id="welcome-overlay" role="dialog" aria-modal="true" aria-labelledby="welcome-title" hidden>
+        <canvas class="radial-echo-canvas" id="welcome-echo-canvas" aria-hidden="true"></canvas>
+        <div class="welcome-scrim" aria-hidden="true"></div>
+        <div class="welcome-content">
+          <div class="welcome-top">
+            <span class="eyebrow welcome-eyebrow">GymCandi · First Look</span>
+            <button type="button" class="welcome-skip" id="btn-skip-welcome">Skip</button>
+          </div>
+
+          <div class="welcome-center">
+            <img src="./assets/monogram-gc-gold-trim.png" alt="Interlocking GC monogram" class="welcome-monogram" />
+            <h1 class="display-serif welcome-title" id="welcome-title">GymCandi Privé</h1>
+            <p class="welcome-copy">Luxury activewear designed around curves. A quieter way to explore fit, silhouettes, and first-look previews.</p>
+          </div>
+
+          <div class="welcome-actions">
+            <button type="button" class="btn-primary welcome-cta" id="btn-enter-app">Explore the prototype</button>
+            <p class="welcome-note">Demo prototype · Checkout stays on GymCandi.com</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- App Chrome Header -->
+      <header class="app-header">
+        <button type="button" class="header-logo-btn" id="btn-header-home" aria-label="GymCandi Home">
+          <img src="./assets/wordmark-dark-trim.png" alt="GymCandi" class="header-wordmark" />
+        </button>
+        <div class="header-actions">
+          <button type="button" class="icon-btn" id="btn-open-brief" aria-label="Open prototype brief and review checklist" title="Brief & checklist">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <line x1="12" y1="11" x2="12" y2="16"></line>
+              <circle cx="12" cy="7.5" r="0.6" fill="currentColor" stroke="none"></circle>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Scrollable Main Screen Area -->
+      <main id="main-content" class="app-main" tabindex="-1">
+        <!-- SCREEN 01: HOME -->
+        <section class="screen screen--home" id="screen-home" data-screen="home" aria-labelledby="home-title">
+          <div class="home-hero-media">
+            <img
+              src="./assets/campaign-hero.jpg"
+              alt="Two women modeling the GymCandi ivory and espresso contour zip-front bra and high-rise contrast-piping leggings in warm studio light"
+              class="hero-img"
+              decoding="async"
+            />
+          </div>
+
+          <div class="screen-body home-body">
+            <p class="eyebrow">01 / The First Look</p>
+            <h1 class="display-serif screen-title" id="home-title">The first look</h1>
+            <p class="lead-copy">
+              Luxury activewear designed around curves. Warm neutrals, sculpted matte fabric, and fit details made easy to understand.
+            </p>
+
+            <button type="button" class="btn-primary btn-block" data-nav="shop">
+              Explore the collection
+            </button>
+
+            <div class="editorial-divider stripe-band" aria-hidden="true"></div>
+
+            <!-- Quiet secondary editorial paths -->
+            <div class="quick-cards">
+              <button type="button" class="quick-card" data-action="open-fit-guide">
+                <span class="quick-card-eyebrow">Fit clarity</span>
+                <span class="display-serif quick-card-title">Find your size &amp; inseam</span>
+                <span class="quick-card-meta">Sample guide · legible at a glance</span>
+              </button>
+
+              <button type="button" class="quick-card quick-card--taupe" data-nav="prive">
+                <span class="quick-card-eyebrow">Members' first look</span>
+                <span class="display-serif quick-card-title">GymCandi Privé</span>
+                <span class="quick-card-meta">Collection previews &amp; future perks</span>
+              </button>
+            </div>
+
+            <div class="home-campaign-pair">
+              <img
+                src="./assets/campaign-contour.jpg"
+                alt="Side profile of the espresso Contour Set with ivory contrast piping during studio movement on a GymCandi yoga block"
+                class="pair-img"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="pair-caption">
+                <span class="caption-label">Luxury in motion</span>
+                <p>Warm studio light, matte fabric, and contrast piping — built to keep fit details clearly in frame.</p>
+              </div>
+            </div>
+
+            <footer class="screen-footer-note">
+              <img src="./assets/monogram-gc-gold-trim.png" alt="Interlocking GC monogram" class="footer-monogram" />
+              <p>Prototype brief for review. Official exports, imagery, and fit claims pending final approval.</p>
+            </footer>
+          </div>
+        </section>
+
+        <!-- SCREEN 02: PRODUCT DETAILS -->
+        <section class="screen screen--shop" id="screen-shop" data-screen="shop" aria-labelledby="shop-title" hidden>
+          <div class="screen-topbar">
+            <p class="eyebrow">Product preview</p>
+            <span class="demo-pill">Demo product</span>
+          </div>
+
+          <!-- Multi-view product gallery -->
+          <div class="gallery" aria-label="Contour Set views">
+            <div class="gallery-stage" id="gallery-stage">
+              <img
+                id="gallery-main-img"
+                src="./assets/view-front-black.jpg"
+                alt="Front view of the Contour Set in Espresso with ivory contrast piping and gold zip front"
+                class="gallery-img"
+              />
+              <div class="gallery-back-placeholder" id="gallery-back-placeholder" hidden>
+                <img src="./assets/monogram-gc-gold-trim.png" alt="" class="placeholder-monogram" aria-hidden="true" />
+                <p class="eyebrow">Back view · Pending photo</p>
+                <p class="placeholder-copy">
+                  Dedicated rear view showing high-rise V-back seam placement and matte finish will be placed here upon shoot selection.
+                </p>
+              </div>
+              <span class="gallery-view-badge" id="gallery-view-badge">Front view</span>
+            </div>
+
+            <div class="gallery-thumbs" role="tablist" aria-label="Select product angle">
+              <button type="button" class="thumb-btn is-active" role="tab" aria-selected="true" data-view="front">
+                <img id="thumb-front-img" src="./assets/view-front-black.jpg" alt="" />
+                <span>Front</span>
+              </button>
+              <button type="button" class="thumb-btn" role="tab" aria-selected="false" data-view="side">
+                <img src="./assets/view-side-contour.jpg" alt="" />
+                <span>Side</span>
+              </button>
+              <button type="button" class="thumb-btn" role="tab" aria-selected="false" data-view="back">
+                <span class="thumb-back-icon" aria-hidden="true">GC</span>
+                <span>Back</span>
+              </button>
+              <button type="button" class="thumb-btn" role="tab" aria-selected="false" data-view="detail">
+                <img src="./assets/view-detail-piping.jpg" alt="" />
+                <span>Detail</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="screen-body shop-body">
+            <div class="product-heading">
+              <div>
+                <h1 class="display-serif screen-title" id="shop-title">Contour Set</h1>
+                <p class="product-sub">Demo product · Sculpted zip-front top &amp; high-rise legging</p>
+              </div>
+            </div>
+
+            <!-- Colorway picker -->
+            <div class="control-group">
+              <div class="control-label-row">
+                <span class="control-label">Colorway</span>
+                <span class="control-value" id="colorway-name">Espresso / Ivory</span>
+              </div>
+              <div class="swatch-row" role="radiogroup" aria-label="Select colorway">
+                <button type="button" class="swatch-btn is-selected" role="radio" aria-checked="true" data-color="espresso">
+                  <span class="swatch-dot swatch-dot--espresso" aria-hidden="true"></span>
+                  <span>Espresso</span>
+                </button>
+                <button type="button" class="swatch-btn" role="radio" aria-checked="false" data-color="ivory">
+                  <span class="swatch-dot swatch-dot--ivory" aria-hidden="true"></span>
+                  <span>Ivory</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Fit summary row matching PDF Page 6 -->
+            <div class="fit-strip" aria-label="Fit and sizing controls">
+              <button type="button" class="fit-strip-btn" data-action="open-fit-guide" data-tab="size">
+                <span class="fit-strip-label">Fit guide</span>
+                <span class="fit-strip-val">Open guide</span>
+              </button>
+              <button type="button" class="fit-strip-btn" data-action="open-fit-guide" data-tab="inseam">
+                <span class="fit-strip-label">Inseam</span>
+                <span class="fit-strip-val" id="selected-inseam-label">27" Reg</span>
+              </button>
+              <button type="button" class="fit-strip-btn" data-action="open-fit-guide" data-tab="finder">
+                <span class="fit-strip-label">Size</span>
+                <span class="fit-strip-val" id="selected-size-label">M (sample)</span>
+              </button>
+            </div>
+
+            <!-- Inline legible size & inseam selectors (no zooming needed) -->
+            <div class="control-group">
+              <div class="control-label-row">
+                <span class="control-label">Inseam length</span>
+                <span class="control-note">Sample options</span>
+              </div>
+              <div class="chip-row" role="radiogroup" aria-label="Select inseam length">
+                <button type="button" class="chip-btn" role="radio" aria-checked="false" data-inseam='25" Petite'>25" Petite</button>
+                <button type="button" class="chip-btn is-selected" role="radio" aria-checked="true" data-inseam='27" Reg'>27" Regular</button>
+                <button type="button" class="chip-btn" role="radio" aria-checked="false" data-inseam='29" Tall'>29" Tall</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <span class="control-label">Size</span>
+                <span class="control-note">Sample sizes only</span>
+              </div>
+              <div class="size-grid" role="radiogroup" aria-label="Select sample size">
+                <button type="button" class="size-btn" role="radio" aria-checked="false" data-size="XS">XS</button>
+                <button type="button" class="size-btn" role="radio" aria-checked="false" data-size="S">S</button>
+                <button type="button" class="size-btn is-selected" role="radio" aria-checked="true" data-size="M">M</button>
+                <button type="button" class="size-btn" role="radio" aria-checked="false" data-size="L">L</button>
+                <button type="button" class="size-btn" role="radio" aria-checked="false" data-size="XL">XL</button>
+                <button type="button" class="size-btn" role="radio" aria-checked="false" data-size="1X">1X</button>
+                <button type="button" class="size-btn" role="radio" aria-checked="false" data-size="2X">2X</button>
+              </div>
+            </div>
+
+            <!-- Fit & seam notes on solid surface -->
+            <div class="detail-list">
+              <div class="detail-row">
+                <span class="detail-key">Seam &amp; finish</span>
+                <span class="detail-val">Contour contrast piping, brushed gold front zipper</span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-key">Fabric feel</span>
+                <span class="detail-val">Matte finish · designed for curve-hugging hold</span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-key">Shopping flow</span>
+                <span class="detail-val">No in-app cart yet — checkout happens on GymCandi.com</span>
+              </div>
+            </div>
+
+            <!-- Primary Store Handoff CTA -->
+            <a
+              class="btn-primary btn-block btn-link"
+              href="https://gymcandi.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              id="btn-store-link"
+            >
+              View on GymCandi.com
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7"></path>
+                <path d="M9 7h8v8"></path>
+              </svg>
+            </a>
+            <p class="cta-footnote">Opens the current store landing page. Demo selection is not sent to checkout.</p>
+          </div>
+        </section>
+
+        <!-- SCREEN 03: GYMCANDI PRIVÉ -->
+        <section class="screen screen--prive" id="screen-prive" data-screen="prive" aria-labelledby="prive-title" hidden>
+          <div class="screen-topbar">
+            <p class="eyebrow">Members' first look</p>
+            <button type="button" class="ambient-toggle" id="btn-toggle-prive-motion" aria-pressed="false">
+              Ambient motion
+            </button>
+          </div>
+
+          <!-- Signature Ivory & Beige Stripe Header (PDF Pages 4 & 6) -->
+          <div class="prive-banner" id="prive-banner" data-mode="stripe">
+            <canvas class="prive-echo-canvas" id="prive-echo-canvas" aria-hidden="true"></canvas>
+            <div class="prive-banner-inner">
+              <span class="display-serif prive-banner-title">Privé</span>
+            </div>
+          </div>
+
+          <!-- Solid surface for ALL body copy, controls & signup -->
+          <div class="screen-body prive-body">
+            <h1 class="display-serif screen-title" id="prive-title">First look preview</h1>
+            <p class="lead-copy">
+              A place for collection previews and future member perks.
+            </p>
+
+            <div class="prive-status-card" id="prive-status-card" hidden>
+              <img src="./assets/monogram-gc-gold-trim.png" alt="GC monogram" class="status-monogram" />
+              <div>
+                <p class="status-title">Preview signup saved locally</p>
+                <p class="status-email" id="prive-saved-email"></p>
+                <button type="button" class="text-link-btn" id="btn-reset-signup">Reset preview signup</button>
+              </div>
+            </div>
+
+            <button type="button" class="btn-primary btn-block" id="btn-open-signup">
+              Preview email signup
+            </button>
+            <p class="cta-footnote">Demo only · No live account, email dispatch, or rewards balance.</p>
+
+            <div class="editorial-divider stripe-band stripe-band--thin" aria-hidden="true"></div>
+
+            <h2 class="section-heading">What Privé is exploring</h2>
+            <ul class="perks-list">
+              <li class="perk-item">
+                <span class="perk-num" aria-hidden="true">01</span>
+                <div>
+                  <h3 class="perk-title">Collection first looks</h3>
+                  <p class="perk-copy">Early editorial views before new drops reach the main store.</p>
+                </div>
+              </li>
+              <li class="perk-item">
+                <span class="perk-num" aria-hidden="true">02</span>
+                <div>
+                  <h3 class="perk-title">Fit &amp; inseam previews</h3>
+                  <p class="perk-copy">Early guidance on how upcoming silhouettes fit across curves and heights.</p>
+                </div>
+              </li>
+              <li class="perk-item">
+                <span class="perk-num" aria-hidden="true">03</span>
+                <div>
+                  <h3 class="perk-title">Signature unboxing</h3>
+                  <p class="perk-copy">Translating the striped mailer, tissue, and care cards to the screen.</p>
+                </div>
+              </li>
+            </ul>
+            <p class="approval-note">Future member perks and promises require approval before launch.</p>
+
+            <figure class="unboxing-card">
+              <img
+                src="./assets/prive-box.jpg"
+                alt="GymCandi luxury cream gift box with gold wordmark, satin ribbon handle, thank you card, and care guide"
+                class="unboxing-img"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption class="unboxing-caption">
+                Packaging reference — ivory &amp; warm beige stripe inspiration.
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+      </main>
+
+      <!-- Bottom Navigation Bar (Home / Shop / Privé) -->
+      <nav class="bottom-nav" aria-label="Primary">
+        <button type="button" class="nav-tab is-active" data-nav="home" aria-current="page">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 10.5L12 4l8 6.5V19a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1v-8.5z"></path>
+          </svg>
+          <span>Home</span>
+        </button>
+        <button type="button" class="nav-tab" data-nav="shop">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 8h12l1 12H5L6 8z"></path>
+            <path d="M9 8V6a3 3 0 0 1 6 0v2"></path>
+          </svg>
+          <span>Shop</span>
+        </button>
+        <button type="button" class="nav-tab" data-nav="prive">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3l2.2 5.4L20 10l-4.5 3.6L17 20l-5-3.1L7 20l1.5-6.4L4 10l5.8-1.6L12 3z"></path>
+          </svg>
+          <span>Privé</span>
+        </button>
+      </nav>
+
+      <!-- Toast feedback region -->
+      <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    </div>
+  </div>
+
+  <!-- Native Accessible Dialog: Fit Guide, Inseam & Sample Size Finder -->
+  <dialog class="sheet-dialog" id="dialog-fit-guide" aria-labelledby="fit-dialog-title">
+    <div class="dialog-sheet">
+      <div class="dialog-handle" aria-hidden="true"></div>
+      <div class="dialog-header">
+        <div>
+          <p class="eyebrow">Sample fit guidance</p>
+          <h2 class="display-serif dialog-title" id="fit-dialog-title">Find your fit</h2>
+        </div>
+        <button type="button" class="icon-btn" data-close-dialog="dialog-fit-guide" aria-label="Close fit guide">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="dialog-tabs" role="tablist" aria-label="Fit guide sections">
+        <button type="button" class="dialog-tab is-active" role="tab" aria-selected="true" data-fit-panel="size">Size chart</button>
+        <button type="button" class="dialog-tab" role="tab" aria-selected="false" data-fit-panel="inseam">Inseam</button>
+        <button type="button" class="dialog-tab" role="tab" aria-selected="false" data-fit-panel="finder">Quick finder</button>
+      </div>
+
+      <div class="dialog-body">
+        <!-- Size chart panel -->
+        <div class="fit-panel" id="fit-panel-size" role="tabpanel">
+          <p class="dialog-note">Sample measurements only — confirm official GymCandi grading and fit claims before launch.</p>
+          <div class="table-wrap">
+            <table class="fit-table">
+              <thead>
+                <tr>
+                  <th scope="col">Size</th>
+                  <th scope="col">Waist</th>
+                  <th scope="col">Hip</th>
+                  <th scope="col">Bust</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">XS</th><td>24–25"</td><td>34–36"</td><td>31–33"</td></tr>
+                <tr><th scope="row">S</th><td>26–27"</td><td>36–38"</td><td>33–35"</td></tr>
+                <tr><th scope="row">M</th><td>28–30"</td><td>39–41"</td><td>35–37"</td></tr>
+                <tr><th scope="row">L</th><td>31–33"</td><td>42–44"</td><td>38–40"</td></tr>
+                <tr><th scope="row">XL</th><td>34–36"</td><td>45–47"</td><td>41–43"</td></tr>
+                <tr><th scope="row">1X</th><td>37–40"</td><td>48–51"</td><td>44–46"</td></tr>
+                <tr><th scope="row">2X</th><td>41–44"</td><td>52–55"</td><td>47–50"</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="dialog-tip">Between sizes? Size down for firmer contour compression, or up for a more relaxed studio feel.</p>
+        </div>
+
+        <!-- Inseam guide panel -->
+        <div class="fit-panel" id="fit-panel-inseam" role="tabpanel" hidden>
+          <p class="dialog-note">Choose the ankle length that matches your height and styling preference.</p>
+          <div class="inseam-cards">
+            <button type="button" class="inseam-option" data-pick-inseam='25" Petite'>
+              <div class="inseam-option-head">
+                <strong>25" Petite</strong>
+                <span>Recommended 5'0"–5'3"</span>
+              </div>
+              <p>Hits cleanly above or right at the ankle without bunching on petite frames.</p>
+            </button>
+            <button type="button" class="inseam-option" data-pick-inseam='27" Reg'>
+              <div class="inseam-option-head">
+                <strong>27" Regular</strong>
+                <span>Recommended 5'4"–5'7"</span>
+              </div>
+              <p>Full-length classic ankle coverage with sculpted piping ending cleanly at the cuff.</p>
+            </button>
+            <button type="button" class="inseam-option" data-pick-inseam='29" Tall'>
+              <div class="inseam-option-head">
+                <strong>29" Tall</strong>
+                <span>Recommended 5'8" and up</span>
+              </div>
+              <p>Extended leg length designed to reach past the ankle bone on taller proportions.</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick size finder panel -->
+        <div class="fit-panel" id="fit-panel-finder" role="tabpanel" hidden>
+          <p class="dialog-note">Prototype calculator using sample measurements only. Pick your closest hip measurement and height.</p>
+          <form id="fit-finder-form" class="finder-form">
+            <label class="field">
+              <span class="field-label">Natural waist (inches): <strong id="val-waist">29"</strong></span>
+              <input type="range" id="input-waist" min="24" max="44" value="29" step="1" />
+            </label>
+            <label class="field">
+              <span class="field-label">Fullest hip (inches): <strong id="val-hip">40"</strong></span>
+              <input type="range" id="input-hip" min="34" max="55" value="40" step="1" />
+            </label>
+            <label class="field">
+              <span class="field-label">Height range</span>
+              <select id="input-height" class="field-select">
+                <option value='25" Petite'>5'0" – 5'3" (Petite)</option>
+                <option value='27" Reg' selected>5'4" – 5'7" (Regular)</option>
+                <option value='29" Tall'>5'8" and up (Tall)</option>
+              </select>
+            </label>
+            <div class="finder-result" aria-live="polite">
+              <span class="eyebrow">Sample suggestion</span>
+              <p class="display-serif finder-result-value" id="finder-result-text">Size M · 27" Regular</p>
+              <button type="button" class="btn-primary btn-block" id="btn-apply-suggestion">Apply to Contour Set</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Native Accessible Dialog: Privé Preview Email Signup -->
+  <dialog class="sheet-dialog" id="dialog-signup" aria-labelledby="signup-dialog-title">
+    <div class="dialog-sheet">
+      <div class="dialog-handle" aria-hidden="true"></div>
+      <div class="dialog-header">
+        <div>
+          <p class="eyebrow">GymCandi Privé</p>
+          <h2 class="display-serif dialog-title" id="signup-dialog-title">Preview email signup</h2>
+        </div>
+        <button type="button" class="icon-btn" data-close-dialog="dialog-signup" aria-label="Close email signup preview">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="dialog-body">
+        <div class="stripe-divider" aria-hidden="true"></div>
+        <p class="dialog-note">This is a working UI preview only. Entering an email saves it locally on this device so you can test the confirmation state — nothing is sent to a server.</p>
+
+        <form id="prive-signup-form" class="signup-form" novalidate>
+          <label class="field">
+            <span class="field-label">Email address</span>
+            <input
+              type="email"
+              id="signup-email"
+              class="field-input"
+              placeholder="you@example.com"
+              autocomplete="email"
+              required
+            />
+          </label>
+          <label class="field">
+            <span class="field-label">First name (optional)</span>
+            <input
+              type="text"
+              id="signup-name"
+              class="field-input"
+              placeholder="Your name"
+              autocomplete="given-name"
+            />
+          </label>
+          <p class="field-error" id="signup-error" role="alert" hidden></p>
+          <button type="submit" class="btn-primary btn-block">Join preview list (demo)</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Native Accessible Dialog: Handoff Brief & Review Checklist (PDF Page 7) -->
+  <dialog class="sheet-dialog" id="dialog-brief" aria-labelledby="brief-dialog-title">
+    <div class="dialog-sheet">
+      <div class="dialog-handle" aria-hidden="true"></div>
+      <div class="dialog-header">
+        <div>
+          <p class="eyebrow">Working brief · Page 07</p>
+          <h2 class="display-serif dialog-title" id="brief-dialog-title">Prototype handoff</h2>
+        </div>
+        <button type="button" class="icon-btn" data-close-dialog="dialog-brief" aria-label="Close prototype brief">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="dialog-body">
+        <div class="brief-grid">
+          <div class="brief-block">
+            <h3 class="brief-h">Build now</h3>
+            <p>Three linked phone screens with wired actions, clear size &amp; inseam guidance, and handoff links to GymCandi.com.</p>
+          </div>
+          <div class="brief-block">
+            <h3 class="brief-h">Leave for later</h3>
+            <p>No separate inventory, payment collection, live accounts, or rewards balances. Verify Squarespace plan before live features.</p>
+          </div>
+          <div class="brief-block">
+            <h3 class="brief-h">Brian explores</h3>
+            <p>Navigation, layout, components, transitions, phone touch targets, screen-reader labels, and reading order.</p>
+          </div>
+          <div class="brief-block">
+            <h3 class="brief-h">Yatta approves</h3>
+            <p>Official logo exports, app icon, typography, public campaign imagery, fit claims, and Privé promises.</p>
+          </div>
+        </div>
+
+        <div class="review-box">
+          <p class="eyebrow">Prototype review checklist</p>
+          <p class="review-prompt">Can someone do these three things without being walked through it?</p>
+          <label class="check-row">
+            <input type="checkbox" data-check="fit" />
+            <span>Find fit, size, and inseam guidance</span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" data-check="shop" />
+            <span>Reach the current GymCandi.com store</span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" data-check="prive" />
+            <span>Explain what GymCandi Privé is previewing</span>
+          </label>
+        </div>
+
+        <button type="button" class="btn-secondary btn-block" id="btn-replay-intro-sheet">
+          Replay ambient welcome screen
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+</body>
+</html>
